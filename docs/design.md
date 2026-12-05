@@ -22,6 +22,9 @@ capability and runs on both `jennifer` and `jennifer-tiny`.
 What the deck does not do: it adds no primitive of its own (algorithms,
 block modes, signatures and key exchange stay in `crypto`), derives no key
 from a password, and manages no keys beyond generating one.
+Public-key encryption, post-quantum included, is `crypto.wrap`
+(`"hpke-mlkem768x25519"`, `"nacl-sealedbox"`): one call with no nonce to
+manage, so there is nothing for a format to add.
 
 ## Decisions
 

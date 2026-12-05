@@ -19,6 +19,22 @@ nonce, an IV or a MAC.
 For your own data use a sealed box. The other two exist to read and write
 data that other software defines.
 
+To encrypt for someone else's public key, use `crypto.wrap` rather than this
+deck: `"hpke-mlkem768x25519"` (jennifer 0.29.0, default binary only) is
+hybrid post-quantum HPKE, `"nacl-sealedbox"` the classical X25519 box.
+
+## Post-quantum
+
+| Format | Key | Against a quantum computer |
+|---|---|---|
+| Sealed box | AES-256 | Safe: Grover's search leaves 128-bit security |
+| Encrypt-then-MAC | AES-128/192/256 + HMAC-SHA256 | Safe with a 32-byte AES key |
+| Fernet | AES-128 (fixed by the format) | 64-bit search in theory; prefer a sealed box for new data |
+
+Symmetric encryption needs no new algorithm, only 256-bit keys. What a
+quantum computer breaks is the public-key exchange that delivers the key;
+see `crypto.wrap` above.
+
 ## Conventions
 
 Snippets assume this import:
