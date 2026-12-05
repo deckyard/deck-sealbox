@@ -11,6 +11,8 @@ with Python's `cryptography.fernet`. The caller never handles a nonce, an IV
 or a MAC, and every failure to open is one error that does not say which
 check failed.
 
+This deck is part of [Deckyard](https://github.com/deckyard), community decks for [Jennifer](https://jennifer-lang.dev/).
+
 **[Documentation](https://deckyard.github.io/deck-sealbox/)**
 
 ## Install
