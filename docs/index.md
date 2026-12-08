@@ -21,7 +21,10 @@ data that other software defines.
 
 To encrypt for someone else's public key, use `crypto.wrap` rather than this
 deck: `"hpke-mlkem768x25519"` (jennifer 0.29.0, default binary only) is
-hybrid post-quantum HPKE, `"nacl-sealedbox"` the classical X25519 box.
+hybrid post-quantum HPKE, `"nacl-sealedbox"` the classical X25519 box. Where
+CNSA 2.0 applies, `"hpke-mlkem1024p384"` (ML-KEM-1024 with P-384,
+HKDF-SHA384, AES-256-GCM; keys from `crypto.keypair("mlkem1024p384")`) is
+the suite at the strength it asks for.
 
 ## Post-quantum
 
