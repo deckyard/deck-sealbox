@@ -1,6 +1,3 @@
-<!-- SPDX-License-Identifier: LGPL-3.0-only -->
-<!-- SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev> -->
-
 # @deckyard/sealbox
 
 One-call encryption on top of Jennifer's `crypto` library. `crypto` gives
@@ -55,7 +52,7 @@ import "@deckyard/sealbox/" as sealbox;
   that is what an attacker probing the format wants to learn. Misuse, such
   as a key of the wrong length, is also kind `"sealbox"`, with a message
   that says what is wrong.
-- **Runs on** both `jennifer` and `jennifer-tiny`, 0.28.0 or newer, with
+- **Runs on** both `jennifer` and `jennifer-tiny`, 0.29.0 or newer, with
   no capabilities: it is pure computation over `crypto`, `hash` and
   `encoding`.
 

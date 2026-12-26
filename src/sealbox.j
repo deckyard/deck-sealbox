@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
-# pragma-jennifer-version: >=0.28.0
+# pragma-jennifer-version: >=0.29.0
 
 /**
  * One-call encryption formats on top of the `crypto` library. `crypto` keeps
@@ -110,7 +110,7 @@ func nowSeconds() {
  * A fresh random 32-byte key for `seal` / `open`.
  * @return {bytes} 32 crypto-grade random bytes
  */
-export func newKey() {
+export func newKey() as bytes {
     return crypto.randBytes(KEY_BYTES);
 }
 
@@ -128,7 +128,7 @@ export func newKey() {
  *   def box as bytes init sealbox.seal(encoding.encode("utf-8", "hi"), $key);
  *   def back as bytes init sealbox.open($box, $key);
  */
-export func seal(plaintext as bytes, key as bytes) {
+export func seal(plaintext as bytes, key as bytes) as bytes {
     return sealWith($plaintext, $key, noData());
 }
 
@@ -140,7 +140,7 @@ export func seal(plaintext as bytes, key as bytes) {
  * @throws {Error} kind "sealbox" when the key is not 32 bytes, or the box does
  *   not open (wrong key, or a changed or truncated box)
  */
-export func open(box as bytes, key as bytes) {
+export func open(box as bytes, key as bytes) as bytes {
     return openWith($box, $key, noData());
 }
 
@@ -153,7 +153,7 @@ export func open(box as bytes, key as bytes) {
  * @return {bytes} `nonce || ciphertext || tag`
  * @throws {Error} kind "sealbox" when the key is not 32 bytes
  */
-export func sealWith(plaintext as bytes, key as bytes, aad as bytes) {
+export func sealWith(plaintext as bytes, key as bytes, aad as bytes) as bytes {
     requireKey($key);
     def nonce as bytes init crypto.randBytes(NONCE_BYTES);
     return binary.concat($nonce, crypto.encrypt("aes-gcm", $plaintext, $key, $nonce, $aad));
@@ -168,7 +168,7 @@ export func sealWith(plaintext as bytes, key as bytes, aad as bytes) {
  * @throws {Error} kind "sealbox" when the key is not 32 bytes, or the box does
  *   not open
  */
-export func openWith(box as bytes, key as bytes, aad as bytes) {
+export func openWith(box as bytes, key as bytes, aad as bytes) as bytes {
     requireKey($key);
     if (len($box) < NONCE_BYTES + TAG_BYTES) {
         openFailed();
@@ -195,7 +195,7 @@ export func openWith(box as bytes, key as bytes, aad as bytes) {
  * @return {CbcHmac} the IV, ciphertext and MAC
  * @throws {Error} kind "sealbox" on a key of the wrong length
  */
-export func cbcHmacSeal(plaintext as bytes, encKey as bytes, macKey as bytes) {
+export func cbcHmacSeal(plaintext as bytes, encKey as bytes, macKey as bytes) as CbcHmac {
     requireAesKey($encKey);
     requireMacKey($macKey);
     def iv as bytes init crypto.randBytes(16);
@@ -215,7 +215,7 @@ export func cbcHmacSeal(plaintext as bytes, encKey as bytes, macKey as bytes) {
  * @throws {Error} kind "sealbox" on a key of the wrong length, or when the box
  *   does not open
  */
-export func cbcHmacOpen(box as CbcHmac, encKey as bytes, macKey as bytes) {
+export func cbcHmacOpen(box as CbcHmac, encKey as bytes, macKey as bytes) as bytes {
     requireAesKey($encKey);
     requireMacKey($macKey);
     if (len($box.iv) != 16) {
@@ -246,7 +246,7 @@ export func cbcHmacOpen(box as CbcHmac, encKey as bytes, macKey as bytes) {
  * @return {string} the token
  * @throws {Error} kind "sealbox" when the key is not a Fernet key
  */
-export func fernetEncrypt(plaintext as bytes, key as string) {
+export func fernetEncrypt(plaintext as bytes, key as string) as string {
     return fernetEncryptAt($plaintext, $key, nowSeconds(), crypto.randBytes(16));
 }
 
@@ -265,7 +265,7 @@ export func fernetEncrypt(plaintext as bytes, key as string) {
  *   is negative, or the token does not open (wrong key, changed, malformed,
  *   expired or from the future)
  */
-export func fernetDecrypt(token as string, key as string, ttlSeconds as int) {
+export func fernetDecrypt(token as string, key as string, ttlSeconds as int) as bytes {
     return fernetDecryptAt($token, $key, $ttlSeconds, nowSeconds());
 }
 
