@@ -1,6 +1,3 @@
-<!-- SPDX-License-Identifier: LGPL-3.0-only -->
-<!-- SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev> -->
-
 # Design
 
 ## Scope
@@ -58,10 +55,10 @@ for a format to add.
   refused even with TTL 0, which accepts any age; Python skips that check
   without a TTL.
 - **Canonical base64url only.** A token or key has exactly one accepted
-  spelling. The deck re-encodes what it decoded and compares, which also
-  guards interpreters whose decoder was lenient: 16 spellings of one Fernet
-  token used to open, which would let a token kept as a replay or
-  revocation key be respelled past the check.
+  spelling. The deck re-encodes what it decoded and compares, a guard on
+  top of the interpreter's canonical-only decoder (M28.43): with a lenient
+  decoder, 16 spellings of one Fernet token would open, which would let a
+  token kept as a replay or revocation key be respelled past the check.
 - **No sums in the time checks.** The age check compares `now - stamp`
   rather than `stamp + ttl`, since a huge TTL would overflow, and an
   overflow is a runtime error rather than a deck error. A timestamp with the
@@ -111,10 +108,10 @@ round trips with Python's `cryptography` at test time.
 
 - `jennifer`'s M28.40 (`crypto`: one function per operation, block modes),
   for `crypto.encrypt` with explicit parameters and `crypto.blockEncrypt` /
-  `blockDecrypt`; first released in 0.26.0.
-- Floor `>=0.28.0` (the calls 0.29.0 removes are replaced by their 0.28.0 forms): the tests and examples use the UTF-8 codec of
-  `encoding.encode`, new in 0.27.0.
-- `jennifer`'s M28.43 (canonical-only base32 / base64 decoding), found while
-  reviewing this deck; the deck's own re-encoding check stays as a guard.
-- `binary.fromUint` / `binary.readUint` for the Fernet timestamp (M29.54,
-  0.28.0), `hash.hmac` and `hash.equal`.
+  `blockDecrypt`.
+- Floor `>=0.29.0`, for the declared return types of the exported functions
+  (0.29.0), `binary.fromUint` and `time.unixMilliseconds`.
+- `jennifer`'s M28.43 (canonical-only base32 / base64 decoding); the deck's
+  own re-encoding check stays as a guard.
+- `binary.fromUint` / `binary.readUint` for the Fernet timestamp (M29.54),
+  `hash.hmac` and `hash.equal`.
