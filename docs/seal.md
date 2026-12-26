@@ -1,6 +1,3 @@
-<!-- SPDX-License-Identifier: LGPL-3.0-only -->
-<!-- SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev> -->
-
 # Sealed boxes
 
 `sealbox.seal(plaintext, key)` encrypts with AES-256-GCM under a fresh
@@ -9,7 +6,7 @@ travels in front of the ciphertext, so `sealbox.open(box, key)` needs
 nothing but the key. The box is 28 bytes longer than the plaintext.
 
 ```jennifer
-use convert;
+use encoding;
 import "@deckyard/sealbox/" as sealbox;
 
 def key as bytes init sealbox.newKey();

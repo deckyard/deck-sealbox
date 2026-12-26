@@ -27,7 +27,7 @@ This vendors the deck to `vendor/<scope>/sealbox/`. Without `jvc`, unpack the
 ## Usage
 
 ```jennifer
-use convert;
+use encoding;
 import "@deckyard/sealbox/" as sealbox;
 
 def key as bytes init sealbox.newKey();
@@ -37,7 +37,7 @@ def back as bytes init sealbox.open($box, $key);
 
 ## Requirements
 
-Jennifer 0.28.0 or newer. Pure computation: no network, programs or
+Jennifer 0.29.0 or newer. Pure computation: no network, programs or
 databases, so it runs on `jennifer-tiny` too.
 
 ## Development

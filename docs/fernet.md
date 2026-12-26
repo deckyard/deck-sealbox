@@ -1,6 +1,3 @@
-<!-- SPDX-License-Identifier: LGPL-3.0-only -->
-<!-- SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev> -->
-
 # Fernet
 
 [Fernet](https://github.com/fernet/spec) is the token format of Python's
@@ -12,7 +9,6 @@ works here and the other way round.
 ```jennifer
 use crypto;
 use encoding;
-use convert;
 import "@deckyard/sealbox/" as sealbox;
 
 # A Fernet key: 32 random bytes in base64url (Fernet.generate_key() in Python).
